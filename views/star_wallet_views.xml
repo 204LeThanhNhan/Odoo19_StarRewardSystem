@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_star_wallet_tree" model="ir.ui.view">
+        <field name="name">star.wallet.tree</field>
+        <field name="model">star.wallet</field>
+        <field name="arch" type="xml">
+            <list string="Ví sao" create="false" delete="false">
+                <field name="employee_id"/>
+                <field name="period_date"/>
+                <field name="allocated_stars"/>
+                <field name="used_stars"/>
+                <field name="available_stars"/>
+                <field name="reward_points"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_star_wallet_form" model="ir.ui.view">
+        <field name="name">star.wallet.form</field>
+        <field name="model">star.wallet</field>
+        <field name="arch" type="xml">
+            <form string="Ví sao" create="false" delete="false">
+                <header>
+                    <button name="action_view_all_transactions" 
+                            string="🔍 Xem tất cả giao dịch (Test)"
+                            type="object"
+                            class="btn-info"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="period_date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="allocated_stars" readonly="1"/>
+                            <field name="used_stars" readonly="1"/>
+                            <field name="available_stars" readonly="1"/>
+                            <field name="reward_points" readonly="1"/>
+                            <field name="all_transaction_count" readonly="1" string="Tổng số giao dịch"/>
+                        </group>
+                    </group>
+                    
+                    <div class="alert alert-info" role="alert">
+                        <strong>💡 Hướng dẫn:</strong> Bảng dưới hiển thị tất cả giao dịch trong tháng này (cả tặng đi và nhận được)
+                        <ul>
+                            <li>🔵 Màu xanh dương = Giao dịch bạn tặng cho người khác</li>
+                            <li>🟢 Màu xanh lá = Giao dịch người khác tặng cho bạn</li>
+                        </ul>
+                        <strong>Tổng số giao dịch: <field name="all_transaction_count" readonly="1" nolabel="1"/></strong>
+                    </div>
+                    
+                    <notebook>
+                        <page string="📋 Tất cả giao dịch trong tháng">
+                            <field name="all_transaction_ids" nolabel="1" 
+                                   context="{'tree_view_ref': 'star_reward.view_star_transaction_tree'}">
+                                <list decoration-info="sender_id == parent.employee_id"
+                                      decoration-success="receiver_id == parent.employee_id and state == 'done'"
+                                      decoration-muted="state == 'cancelled'"
+                                      create="false" edit="false" delete="false">
+                                    <field name="name"/>
+                                    <field name="transaction_date"/>
+                                    <field name="sender_id"/>
+                                    <field name="receiver_id"/>
+                                    <field name="stars" sum="Tổng"/>
+                                    <field name="message"/>
+                                    <field name="state" 
+                                           decoration-success="state == 'done'"
+                                           decoration-danger="state == 'cancelled'"
+                                           decoration-info="state == 'draft'"
+                                           widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        
+                        <page string="🔍 Debug: Giao dịch tặng đi">
+                            <field name="transaction_ids" nolabel="1">
+                                <list create="false" edit="false">
+                                    <field name="name"/>
+                                    <field name="transaction_date"/>
+                                    <field name="sender_id" column_invisible="1"/>
+                                    <field name="receiver_id"/>
+                                    <field name="stars"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_star_wallet_kanban" model="ir.ui.view">
+        <field name="name">star.wallet.kanban</field>
+        <field name="model">star.wallet</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="employee_id"/>
+                <field name="period_date"/>
+                <field name="available_stars"/>
+                <field name="reward_points"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="row">
+                                <div class="col-12">
+                                    <strong><field name="employee_id"/></strong>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <span>Tháng: <field name="period_date"/></span>
+                                </div>
+                                <div class="col-6">
+                                    <span>Sao còn: <field name="available_stars"/></span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <span>Điểm thưởng: <field name="reward_points"/></span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Action: My Wallet -->
+    <record id="action_star_wallet_my" model="ir.actions.act_window">
+        <field name="name">Ví sao của tôi</field>
+        <field name="res_model">star.wallet</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+        <field name="context">{'search_default_employee_id': uid}</field>
+    </record>
+
+    <!-- Action: All Wallets (HR) -->
+    <record id="action_star_wallet_all" model="ir.actions.act_window">
+        <field name="name">Tất cả ví sao</field>
+        <field name="res_model">star.wallet</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_star_wallet_my"
+              name="Ví sao của tôi"
+              parent="menu_star_reward_my"
+              action="action_star_wallet_my"
+              sequence="10"/>
+
+    <menuitem id="menu_star_wallet_all"
+              name="Tất cả ví sao"
+              parent="menu_star_reward_manage"
+              action="action_star_wallet_all"
+              sequence="10"/>
+</odoo>

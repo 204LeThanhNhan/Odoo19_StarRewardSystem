@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu chính -->
+    <menuitem id="menu_star_reward_root"
+              name="Star Reward"
+              sequence="50"/>
+
+    <!-- Submenu: Của tôi -->
+    <menuitem id="menu_star_reward_my"
+              name="Của tôi"
+              parent="menu_star_reward_root"
+              sequence="10"/>
+
+    <!-- Submenu: Quản lý (HR only) -->
+    <menuitem id="menu_star_reward_manage"
+              name="Quản lý"
+              parent="menu_star_reward_root"
+              groups="hr.group_hr_manager"
+              sequence="20"/>
+
+    <!-- Submenu: Cấu hình (HR only) -->
+    <menuitem id="menu_star_reward_config"
+              name="Cấu hình"
+              parent="menu_star_reward_root"
+              groups="hr.group_hr_manager"
+              sequence="90"/>
+
+    <!-- Actions sẽ được định nghĩa trong các file view tương ứng -->
+</odoo>

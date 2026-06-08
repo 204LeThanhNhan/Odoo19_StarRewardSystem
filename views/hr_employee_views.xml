@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Employee Form -->
+    <record id="view_employee_form_star_reward" model="ir.ui.view">
+        <field name="name">hr.employee.form.star.reward</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Thêm button "Tặng sao" vào header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_give_stars" 
+                        string="Tặng sao"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-star"/>
+            </xpath>
+
+            <!-- Thêm tab "Star Reward" vào notebook -->
+            <xpath expr="//notebook" position="inside">
+                <page string="⭐ Star Reward" name="star_reward">
+                    <group>
+                        <group string="Ví sao tháng này">
+                            <field name="current_wallet_id" invisible="1"/>
+                            <label for="current_wallet_id" string="Trạng thái"/>
+                            <div>
+                                <div class="o_row" invisible="not current_wallet_id">
+                                    <span class="badge badge-success">
+                                        Còn <field name="current_wallet_id" 
+                                                  readonly="1"
+                                                  nolabel="1"/> sao để tặng
+                                    </span>
+                                </div>
+                                <div invisible="current_wallet_id">
+                                    <span class="text-muted">Chưa có ví sao tháng này</span>
+                                </div>
+                            </div>
+                            <button name="action_view_my_wallets" 
+                                    string="Xem tất cả ví sao"
+                                    type="object"
+                                    class="oe_link"
+                                    icon="fa-external-link"/>
+                        </group>
+                        
+                        <group string="Điểm thưởng">
+                            <field name="total_reward_points" readonly="1"/>
+                            <field name="available_reward_points" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group>
+                            <button name="action_view_reward_catalog" 
+                                    string="📋 Xem danh mục quà"
+                                    type="object"
+                                    class="btn-primary btn-block"/>
+                        </group>
+                        <group>
+                            <button name="action_redeem_reward" 
+                                    string="🎁 Đổi thưởng ngay"
+                                    type="object"
+                                    class="btn-success btn-block"
+                                    invisible="available_reward_points == 0"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="📤 Lịch sử tặng sao" name="sent_history">
+                            <field name="sent_transaction_ids" nolabel="1">
+                                <list decoration-muted="state == 'cancelled'" 
+                                      decoration-success="state == 'done'"
+                                      create="false" edit="false">
+                                    <field name="name"/>
+                                    <field name="transaction_date"/>
+                                    <field name="receiver_id"/>
+                                    <field name="stars" sum="Tổng"/>
+                                    <field name="message"/>
+                                    <field name="state" 
+                                           widget="badge"
+                                           decoration-success="state == 'done'"
+                                           decoration-danger="state == 'cancelled'"
+                                           decoration-info="state == 'draft'"/>
+                                </list>
+                            </field>
+                        </page>
+                        
+                        <page string="📥 Lịch sử nhận sao" name="received_history">
+                            <field name="received_transaction_ids" nolabel="1">
+                                <list decoration-muted="state == 'cancelled'" 
+                                      decoration-success="state == 'done'"
+                                      create="false" edit="false">
+                                    <field name="name"/>
+                                    <field name="transaction_date"/>
+                                    <field name="sender_id"/>
+                                    <field name="stars" sum="Tổng"/>
+                                    <field name="message"/>
+                                    <field name="state" 
+                                           widget="badge"
+                                           decoration-success="state == 'done'"
+                                           decoration-danger="state == 'cancelled'"
+                                           decoration-info="state == 'draft'"/>
+                                </list>
+                            </field>
+                        </page>
+                        
+                        <page string="💰 Lịch sử ví sao theo tháng" name="wallet_history">
+                            <field name="star_wallet_ids" nolabel="1">
+                                <list create="false" edit="false" open_form_view="1">
+                                    <field name="period_date"/>
+                                    <field name="allocated_stars" sum="Tổng cấp"/>
+                                    <field name="used_stars" sum="Tổng tặng"/>
+                                    <field name="available_stars" sum="Tổng còn"/>
+                                    <field name="reward_points" sum="Tổng điểm"/>
+                                </list>
+                            </field>
+                            <div class="text-muted mt-2">
+                                💡 Click vào 1 tháng để xem chi tiết tất cả giao dịch (tặng + nhận) trong tháng đó
+                            </div>
+                        </page>
+                        
+                        <page string="🎁 Yêu cầu đổi quà của bạn" name="my_redemptions"
+                              invisible="is_hr_department">
+                            <field name="redemption_ids" nolabel="1" 
+                                   context="{'form_view_ref': 'star_reward.view_reward_redemption_form_embedded'}">
+                                <list decoration-warning="state == 'pending'"
+                                      decoration-success="state in ['approved', 'delivered']"
+                                      decoration-danger="state == 'rejected'"
+                                      create="false" edit="false">
+                                    <field name="name"/>
+                                    <field name="reward_id"/>
+                                    <field name="required_stars"/>
+                                    <field name="request_date" string="Ngày gửi"/>
+                                    <field name="approval_date" string="Ngày duyệt"/>
+                                    <field name="state" widget="badge"
+                                           decoration-warning="state == 'pending'"
+                                           decoration-success="state in ['approved', 'delivered']"
+                                           decoration-danger="state == 'rejected'"
+                                           decoration-info="state == 'draft'"/>
+                                </list>
+                            </field>
+                        </page>
+                        
+                        <page string="✅ Duyệt phần thưởng (HR)" name="hr_approve_rewards"
+                              invisible="not is_hr_department">
+                            <field name="is_hr_department" invisible="1"/>
+                            <group>
+                                <group>
+                                    <button name="action_view_all_pending_redemptions" 
+                                            string="📋 Xem TẤT CẢ yêu cầu chờ duyệt"
+                                            type="object"
+                                            class="btn-warning btn-block"
+                                            icon="fa-clock-o"/>
+                                </group>
+                            </group>
+                            <separator string="Yêu cầu đổi thưởng chờ duyệt (Tất cả nhân viên)"/>
+                            <field name="all_pending_redemption_ids" nolabel="1"
+                                   context="{'form_view_ref': 'star_reward.view_reward_redemption_form_embedded'}">
+                                <list decoration-warning="state == 'pending'"
+                                      create="false" edit="false">
+                                    <field name="name"/>
+                                    <field name="employee_id"/>
+                                    <field name="reward_id"/>
+                                    <field name="required_stars"/>
+                                    <field name="request_date"/>
+                                    <field name="state" widget="badge"
+                                           decoration-warning="state == 'pending'"/>
+                                    <button name="action_approve" string="Duyệt" 
+                                            type="object" 
+                                            icon="fa-check"
+                                            class="btn-success"
+                                            invisible="state != 'pending'"/>
+                                    <button name="action_reject" string="Từ chối" 
+                                            type="object"
+                                            icon="fa-times"
+                                            class="btn-danger"
+                                            invisible="state != 'pending'"/>
+                                </list>
+                            </field>
+                            
+                            <separator string="📜 Lịch sử tất cả yêu cầu đổi thưởng"/>
+                            <field name="all_redemption_ids" nolabel="1"
+                                   context="{'form_view_ref': 'star_reward.view_reward_redemption_form_embedded'}">
+                                <list decoration-warning="state == 'pending'"
+                                      decoration-success="state in ['approved', 'delivered']"
+                                      decoration-danger="state == 'rejected'"
+                                      create="false" edit="false">
+                                    <field name="name"/>
+                                    <field name="employee_id"/>
+                                    <field name="reward_id"/>
+                                    <field name="required_stars"/>
+                                    <field name="request_date" string="Ngày gửi"/>
+                                    <field name="approval_date" string="Ngày duyệt"/>
+                                    <field name="approved_by" string="Người duyệt"/>
+                                    <field name="state" widget="badge"
+                                           decoration-warning="state == 'pending'"
+                                           decoration-success="state in ['approved', 'delivered']"
+                                           decoration-danger="state == 'rejected'"
+                                           decoration-info="state == 'draft'"/>
+                                </list>
+                            </field>
+                        </page>
+                        
+                        <page string="💰 Cấp sao bổ sung (HR)" name="hr_allocate_stars"
+                              invisible="not is_hr_department">
+                            <group>
+                                <group string="Chọn nhân viên">
+                                    <field name="employee_ids_for_allocation" widget="many2many_tags" 
+                                           options="{'no_create': True}"
+                                           placeholder="Chọn nhân viên cần cấp sao..."/>
+                                </group>
+                                <group string="Thông tin cấp sao">
+                                    <field name="stars_to_allocate" placeholder="Nhập số sao..."/>
+                                    <field name="allocation_period" string="Tháng"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="allocation_reason" placeholder="Lý do cấp sao (tùy chọn)..."/>
+                            </group>
+                            <group>
+                                <button name="action_allocate_stars_inline" 
+                                        string="💰 Cấp sao ngay"
+                                        type="object"
+                                        class="btn-primary"
+                                        icon="fa-plus"/>
+                            </group>
+                            <separator string="💡 Hướng dẫn"/>
+                            <div class="alert alert-info" role="alert">
+                                <p><strong>Cách sử dụng:</strong></p>
+                                <ul>
+                                    <li>Chọn một hoặc nhiều nhân viên cần cấp sao</li>
+                                    <li>Nhập số sao muốn cấp (mặc định: 10 sao)</li>
+                                    <li>Chọn tháng cấp sao (mặc định: tháng hiện tại)</li>
+                                    <li>Nhập lý do (tùy chọn)</li>
+                                    <li>Bấm "Cấp sao ngay" để thực hiện</li>
+                                </ul>
+                                <p><strong>Lưu ý:</strong> Số sao sẽ được CỘNG THÊM vào ví hiện tại của nhân viên (không ghi đè).</p>
+                            </div>
+                        </page>
+                    </notebook>
+                </page>
+            </xpath>
+
+            <!-- Thêm smart button -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_my_wallets"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-star">
+                    <field name="total_reward_points" 
+                           widget="statinfo" 
+                           string="Điểm thưởng"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Employee Tree - Thêm cột điểm thưởng -->
+    <!--
+    <record id="view_employee_tree_star_reward" model="ir.ui.view">
+        <field name="name">hr.employee.tree.star.reward</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_id']" position="after">
+                <field name="available_reward_points" 
+                       optional="hide"
+                       string="Điểm thưởng"/>
+            </xpath>
+        </field>
+    </record>
+    -->
+
+    <!-- Inherit Employee Kanban - COMMENTED OUT vì XML ID không tồn tại trong Odoo 19 -->
+    <!--
+    <record id="view_employee_kanban_star_reward" model="ir.ui.view">
+        <field name="name">hr.employee.kanban.star.reward</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.hr_employee_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//ul" position="inside">
+                <li invisible="not available_reward_points">
+                    <i class="fa fa-star text-warning"/> 
+                    <field name="available_reward_points"/> điểm thưởng
+                </li>
+            </xpath>
+        </field>
+    </record>
+    -->
+</odoo>

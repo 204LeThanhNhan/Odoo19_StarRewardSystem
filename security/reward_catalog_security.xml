@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Record Rule: Chỉ HR department được CRUD reward.catalog -->
+    <record id="reward_catalog_hr_department_rule" model="ir.rule">
+        <field name="name">Reward Catalog: Chỉ HR department CRUD</field>
+        <field name="model_id" ref="model_reward_catalog"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read">True</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <!-- Record Rule: HR department có quyền CRUD -->
+    <record id="reward_catalog_hr_write_rule" model="ir.rule">
+        <field name="name">Reward Catalog: HR department CRUD</field>
+        <field name="model_id" ref="model_reward_catalog"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+        <field name="perm_read">True</field>
+        <field name="perm_write">True</field>
+        <field name="perm_create">True</field>
+        <field name="perm_unlink">True</field>
+    </record>
+</odoo>

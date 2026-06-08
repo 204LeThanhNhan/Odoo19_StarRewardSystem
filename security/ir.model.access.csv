@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_star_grade_config_user,star.grade.config.user,model_star_grade_config,base.group_user,1,0,0,0
+access_star_grade_config_hr,star.grade.config.hr,model_star_grade_config,hr.group_hr_manager,1,1,1,1
+access_star_wallet_user,star.wallet.user,model_star_wallet,base.group_user,1,0,0,0
+access_star_wallet_hr,star.wallet.hr,model_star_wallet,hr.group_hr_manager,1,1,1,1
+access_star_transaction_user,star.transaction.user,model_star_transaction,base.group_user,1,1,1,0
+access_star_transaction_hr,star.transaction.hr,model_star_transaction,hr.group_hr_manager,1,1,1,1
+access_reward_catalog_user,reward.catalog.user,model_reward_catalog,base.group_user,1,0,0,0
+access_reward_catalog_hr,reward.catalog.hr,model_reward_catalog,hr.group_hr_manager,1,1,1,1
+access_reward_redemption_user,reward.redemption.user,model_reward_redemption,base.group_user,1,1,1,0
+access_reward_redemption_hr,reward.redemption.hr,model_reward_redemption,hr.group_hr_manager,1,1,1,1
+access_give_stars_wizard,give.stars.wizard,model_give_stars_wizard,base.group_user,1,1,1,1
+access_allocate_stars_wizard,allocate.stars.wizard,model_allocate_stars_wizard,hr.group_hr_manager,1,1,1,1

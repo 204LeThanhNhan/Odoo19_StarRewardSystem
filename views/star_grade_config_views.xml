@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_star_grade_config_tree" model="ir.ui.view">
+        <field name="name">star.grade.config.tree</field>
+        <field name="model">star.grade.config</field>
+        <field name="arch" type="xml">
+            <list string="Cấu hình cấp bậc">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="monthly_stars"/>
+                <field name="job_ids" widget="many2many_tags"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_star_grade_config_form" model="ir.ui.view">
+        <field name="name">star.grade.config.form</field>
+        <field name="model">star.grade.config</field>
+        <field name="arch" type="xml">
+            <form string="Cấu hình cấp bậc">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" 
+                            bg_color="bg-danger" 
+                            invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="monthly_stars"/>
+                        </group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="job_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Mô tả về cấp bậc này..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_star_grade_config" model="ir.actions.act_window">
+        <field name="name">Cấp bậc &amp; Số sao</field>
+        <field name="res_model">star.grade.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_star_grade_config"
+              name="Cấp bậc &amp; Số sao"
+              parent="menu_star_reward_config"
+              action="action_star_grade_config"
+              sequence="10"/>
+</odoo>

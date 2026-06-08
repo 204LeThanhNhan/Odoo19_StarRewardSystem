@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard View -->
+    <record id="view_allocate_stars_wizard_form" model="ir.ui.view">
+        <field name="name">allocate.stars.wizard.form</field>
+        <field name="model">allocate.stars.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cấp sao hàng loạt">
+                <group>
+                    <field name="employee_ids" widget="many2many_tags" 
+                           options="{'no_create': True}"/>
+                    <field name="stars"/>
+                    <field name="period_date"/>
+                    <field name="reason" placeholder="Lý do cấp sao (tùy chọn)..."/>
+                </group>
+                <footer>
+                    <button name="action_allocate_stars" 
+                            string="Cấp sao" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_allocate_stars_wizard" model="ir.actions.act_window">
+        <field name="name">Cấp sao hàng loạt</field>
+        <field name="res_model">allocate.stars.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu Item (chỉ HR department thấy) -->
+    <menuitem id="menu_allocate_stars"
+              name="Cấp sao bổ sung"
+              parent="menu_star_reward_manage"
+              action="action_allocate_stars_wizard"
+              sequence="5"/>
+    
+    <!-- Button trong Employee form (chỉ HR thấy) -->
+    <record id="view_employee_form_allocate_stars_button" model="ir.ui.view">
+        <field name="name">hr.employee.form.allocate.stars.button</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(action_allocate_stars_wizard)d" 
+                        string="💰 Cấp sao bổ sung"
+                        type="action"
+                        class="btn-info"
+                        invisible="not context.get('show_allocate_button', False)"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

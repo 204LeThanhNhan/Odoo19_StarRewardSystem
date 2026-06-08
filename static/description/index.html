@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Reward System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #875A7B;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #875A7B;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #875A7B;
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        h3 {
+            color: #666;
+            font-size: 1.3em;
+            margin-top: 20px;
+        }
+        .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            margin: 5px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .badge-primary {
+            background: #875A7B;
+            color: white;
+        }
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+        .badge-info {
+            background: #17a2b8;
+            color: white;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #875A7B;
+        }
+        .feature-card h3 {
+            margin-top: 0;
+            color: #875A7B;
+        }
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        ul li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .workflow {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        .workflow-number {
+            background: #875A7B;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .author-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #875A7B;
+            color: white;
+        }
+        tr:hover {
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⭐ Star Reward System</h1>
+        <p class="subtitle">Hệ thống quản lý tặng sao và đổi thưởng cho nhân viên</p>
+        
+        <div>
+            <span class="badge badge-primary">Odoo 19.0+</span>
+            <span class="badge badge-success">LGPL-3</span>
+            <span class="badge badge-info">Version 1.0.0</span>
+        </div>
+
+        <div class="info-box">
+            <strong>🎯 Mục đích:</strong> Tăng cường động lực làm việc, ghi nhận đóng góp và xây dựng văn hóa doanh nghiệp tích cực thông qua hệ thống tặng sao và đổi thưởng.
+        </div>
+
+        <h2>✨ Tính năng chính</h2>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Tặng sao</h3>
+                <p>Nhân viên tặng sao cho đồng nghiệp để ghi nhận đóng góp và động viên tinh thần làm việc.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎁</div>
+                <h3>Đổi thưởng</h3>
+                <p>Sử dụng điểm thưởng tích lũy để đổi quà hoặc tiền mặt từ danh mục phong phú.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Cấp sao tự động</h3>
+                <p>Hệ thống tự động cấp sao hàng tháng theo cấp bậc, HR có thể cấp thêm bất kỳ lúc nào.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Theo dõi lịch sử</h3>
+                <p>Xem chi tiết lịch sử tặng/nhận sao, đổi thưởng và quản lý ví sao theo tháng.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Duyệt yêu cầu</h3>
+                <p>HR quản lý và phê duyệt các yêu cầu đổi thưởng một cách dễ dàng và minh bạch.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>Quản lý linh hoạt</h3>
+                <p>Cấu hình cấp bậc, quà thưởng, phân quyền và báo cáo theo nhu cầu doanh nghiệp.</p>
+            </div>
+        </div>
+
+        <h2>🔄 Quy trình hoạt động</h2>
+        
+        <div class="workflow">
+            <div class="workflow-step">
+                <div class="workflow-number">1</div>
+                <div>
+                    <strong>Cấp sao hàng tháng</strong><br>
+                    HR cấu hình cấp bậc → Cron tự động chạy → Tạo ví sao cho nhân viên
+                </div>
+            </div>
+            
+            <div class="workflow-step">
+                <div class="workflow-number">2</div>
+                <div>
+                    <strong>Tặng sao cho đồng nghiệp</strong><br>
+                    Nhân viên A tặng sao → Trừ ví A → Cộng điểm thưởng cho B
+                </div>
+            </div>
+            
+            <div class="workflow-step">
+                <div class="workflow-number">3</div>
+                <div>
+                    <strong>Gửi yêu cầu đổi thưởng</strong><br>
+                    Nhân viên B chọn quà → Gửi yêu cầu → Trừ điểm và stock ngay
+                </div>
+            </div>
+            
+            <div class="workflow-step">
+                <div class="workflow-number">4</div>
+                <div>
+                    <strong>HR duyệt và giao hàng</strong><br>
+                    HR duyệt → Giao quà → Hoàn điểm nếu từ chối
+                </div>
+            </div>
+        </div>
+
+        <h2>📋 Quy tắc nghiệp vụ</h2>
+        
+        <div class="highlight-box">
+            <strong>⚠️ Quy tắc quan trọng:</strong>
+            <ul style="margin-top: 10px;">
+                <li><strong>Sao của bản thân không tự đổi</strong> - Chỉ có thể đổi quà bằng sao nhận được từ người khác</li>
+                <li><strong>Điểm thưởng tích lũy</strong> - Không bị reset hàng tháng, chỉ giảm khi đổi quà</li>
+                <li><strong>Trừ ngay khi gửi</strong> - Điểm và stock bị trừ ngay khi gửi yêu cầu</li>
+                <li><strong>Hoàn lại nếu từ chối</strong> - HR từ chối sẽ hoàn lại điểm và stock</li>
+            </ul>
+        </div>
+
+        <h2>👥 Phân quyền</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Chức năng</th>
+                    <th>Nhân viên thường</th>
+                    <th>HR Department</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Tặng sao</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Đổi quà</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Duyệt yêu cầu</td>
+                    <td>❌</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Cấp sao bổ sung</td>
+                    <td>❌</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Quản lý quà thưởng</td>
+                    <td>Chỉ xem</td>
+                    <td>✅ CRUD</td>
+                </tr>
+                <tr>
+                    <td>Xem lịch sử của mình</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Xem lịch sử tất cả</td>
+                    <td>❌</td>
+                    <td>✅</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>🚀 Bắt đầu nhanh</h2>
+        
+        <h3>1. Cấu hình cấp bậc</h3>
+        <ul>
+            <li>Vào <strong>Star Reward → Cấu hình → Cấp bậc & Số sao</strong></li>
+            <li>Tạo các cấp bậc (Junior: 50 sao, Senior: 150 sao...)</li>
+            <li>Gán cấp bậc cho nhân viên</li>
+        </ul>
+
+        <h3>2. Tạo danh mục quà thưởng</h3>
+        <ul>
+            <li>Vào <strong>Star Reward → Cấu hình → Quản lý quà thưởng</strong></li>
+            <li>Tạo các quà với số sao và số lượng</li>
+            <li>Chọn loại: Gift hoặc Cash</li>
+        </ul>
+
+        <h3>3. Cấu hình phòng ban HR</h3>
+        <ul>
+            <li>Tạo department có tên chính xác là <strong>"HR"</strong></li>
+            <li>Gán nhân viên HR vào department này</li>
+            <li>Họ sẽ có quyền duyệt và cấp sao</li>
+        </ul>
+
+        <h3>4. Bắt đầu sử dụng</h3>
+        <ul>
+            <li>Nhân viên vào <strong>Employees → Chọn tài khoản → Tab Star Reward</strong></li>
+            <li>Tặng sao cho đồng nghiệp</li>
+            <li>Đổi điểm thưởng lấy quà</li>
+            <li>HR duyệt yêu cầu</li>
+        </ul>
+
+        <h2>💡 Lợi ích</h2>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🎯 Tăng động lực</h3>
+                <p>Nhân viên được ghi nhận và động viên kịp thời qua hệ thống tặng sao.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🤝 Tinh thần đồng đội</h3>
+                <p>Khuyến khích sự hợp tác và hỗ trợ lẫn nhau trong công việc.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>📈 Hiệu suất cao hơn</h3>
+                <p>Môi trường làm việc tích cực giúp nâng cao năng suất và chất lượng công việc.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🎁 Phần thưởng hấp dẫn</h3>
+                <p>Nhân viên có thể đổi điểm lấy quà hoặc tiền mặt theo sở thích.</p>
+            </div>
+        </div>
+
+        
+    </div>
+</body>
+</html>
